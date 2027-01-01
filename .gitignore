@@ -1,0 +1,20 @@
+# Gradle and Kotlin caches and build outputs
+.gradle/
+.kotlin/
+build/
+out/
+
+# Devbox local state (keep devbox.json and devbox.lock)
+/.devbox/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
