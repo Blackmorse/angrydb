@@ -6,13 +6,24 @@ AngryDB is both a database implementation and an exploration of storage engine a
 
 ## Development principles
 
-- Prefer simple, explicit implementations.
+- Treat performance as a primary design goal. Favor a lower-level implementation when it offers a meaningful performance gain, even if it takes more work or adds some complexity.
+- Prefer simple, explicit implementations when performance is comparable. A performance compromise is acceptable when the gain would add disproportionate complexity; explain the trade-off and use representative benchmarks where practical.
 - Avoid premature abstractions and optimizations.
 - Explain non-trivial algorithms and their trade-offs.
 - Justify external dependencies before introducing them.
 - Do not silently change architectural decisions. Surface proposed changes and explain why they are needed.
 - Distinguish established requirements from experimental hypotheses.
 - Do not implement future roadmap items unless explicitly requested.
+
+## Architecture decisions
+
+- Start at [the architecture decision index](docs/adr/README.md) when working on a design or changing an existing one. The index groups decisions by topic and gives a short summary of each.
+- Keep the rationale and trade-offs in individual records under `docs/adr/`. When adding a record, link it from the index under the relevant topic.
+
+## Commits
+
+- Use Conventional Commits for the subject (`type(scope): summary`, with an optional scope).
+- Include a body of exactly one or two lines describing what changed, separated from the subject by a blank line.
 
 ## Testing and acceptance
 
