@@ -4,6 +4,28 @@ AngryDB is a new project with the goal of building a distributed, aggregation-na
 
 **Status:** Early-stage research and development. The features and architecture below describe the intended design.
 
+## Run the server
+
+```sh
+devbox run -- ./gradlew run
+```
+
+The HTTP listener defaults to port `7676`; `GET /ping` returns `Ok`. The native
+TCP listener defaults to port `6767`; send the four ASCII bytes `ping` without a
+terminator. The server replies with `Ok` and closes the connection.
+An HTTP/1.x request sent to the native port with a standard HTTP method gets
+`400 Bad Request` with a message pointing to the HTTP port.
+
+To override either port, pass a properties file with
+`devbox run -- ./gradlew run --args=server.properties`. For example:
+
+```properties
+server.port=9000
+server.httpPort=9001
+```
+
+Run the unit tests with `devbox run -- ./gradlew test`.
+
 ## Motivation
 
 AngryDB starts from a gap in the database market: there is no clear fit for workloads that need efficient point lookups and ordered range scans together with native incremental aggregation. The aim is to update aggregate state as data arrives so serving queries can read pre-aggregated results by key without rescanning the underlying events.
