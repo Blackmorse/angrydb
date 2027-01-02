@@ -1,6 +1,6 @@
 # 001: Use Netty for server transport
 
-**Status:** Accepted; implementation pending.
+**Status:** Accepted; the initial Netty listeners are implemented.
 
 ## Context
 
@@ -8,7 +8,7 @@ AngryDB will run as a standalone Kotlin/JVM server. It needs its own database wi
 
 ## Decision
 
-Use [Netty 4.2](https://netty.io/4.2/api/index.html) directly for both interfaces. Start with the JDK NIO transport and two configurable listeners in one server process: a native binary protocol over TCP and an HTTP/1.1 endpoint (`POST /query`). Both listeners will call the same query executor. Netty types will stay in the networking layer.
+Use [Netty 4.2](https://netty.io/4.2/api/index.html) directly for both interfaces. Start with the JDK NIO transport and two configurable listeners in one server process: native TCP and HTTP/1.1. Initially they expose a native `ping` command and an HTTP `GET /ping` endpoint. The native binary protocol and `POST /query` are planned; both listeners will call the same query executor. Netty types will stay in the networking layer.
 
 ## Why Netty
 

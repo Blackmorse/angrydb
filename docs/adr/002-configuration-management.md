@@ -1,6 +1,6 @@
 # 002: Use Hoplite for configuration management
 
-**Status:** Accepted; implementation pending.
+**Status:** Accepted; startup configuration is implemented.
 
 ## Context
 
